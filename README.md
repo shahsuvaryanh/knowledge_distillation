@@ -18,18 +18,15 @@ A CNN teacher is trained on the complete MNIST training set and then frozen. Stu
 
 ## Requirements
 
-- Python 3 with a compatible PyTorch version
-- PyTorch (`torch`)
-- torchvision
-- Matplotlib
+The verified reference run used CPU training on macOS arm64 with Python 3.11.17,
+PyTorch 2.14.1, torchvision 0.29.2, and Matplotlib 3.11.2.
 
-With a virtual environment activated, install the dependencies using:
+With a Python 3.11.17 environment activated, install the reference versions:
 
 ```bash
-python -m pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && python -m pip install --no-cache-dir matplotlib
+python -m pip install torch==2.14.1 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install matplotlib==3.11.2
 ```
-
-The CPU-only installation avoids unnecessary CUDA dependencies. The original notebook recorded PyTorch 2.14.1 and torchvision 0.29.2; exact numerical reproduction may depend on using the same compatible library versions and execution environment.
 
 ## Running the project
 
@@ -81,4 +78,15 @@ All results and figures are calculated during execution. No saved reference resu
 
 ## Reproducibility
 
-The Python modules preserve the original notebook's experimental settings and training and evaluation logic. Fixed seeds, deterministic PyTorch operations and matched student initialization are used to support reproducibility. Syntax, imports and reduced synthetic-data integration tests were checked during conversion. A complete real-MNIST rerun was not verified in the conversion environment because the dataset could not be downloaded. Exact numerical agreement with the original notebook is therefore not guaranteed across environments.
+The full MNIST run in the reference environment matched the notebook's saved
+numerical output exactly. Use these checkpoints to compare another run:
+
+- Teacher training losses by epoch: 0.5095, 0.1258, 0.0801.
+- Teacher test accuracy: 98.31% (9,831/10,000).
+- With digit 3 held out at T = 8, the one- and two-layer students correctly
+  classified 494 and 417 of the 1,010 test images labeled 3, respectively.
+
+The experiment uses seed 42 and deterministic PyTorch operations. Matching
+package versions helps reproduce the run, but exact agreement can still vary
+across operating systems and CPU architectures. See
+[PyTorch's reproducibility notes](https://docs.pytorch.org/docs/stable/notes/randomness.html).
