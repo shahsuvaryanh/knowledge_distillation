@@ -5,4 +5,6 @@ outputs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+/mnist_distillation.ipynb
+/Resources/
 .DS_Store
